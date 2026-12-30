@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CodeSaathi — Powered by Unus Institute | Coding Playground</title>
+<meta name="description" content="Write, run and learn Python and C++ in a student-friendly coding playground.">
+<link rel="stylesheet" href="styles.css">
+<style>.academy-link{text-decoration:none}@media(max-width:900px){.academy-link{font-size:12px;padding:8px 10px}} @media(max-width:620px){.topbar{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto auto;row-gap:8px;height:auto;padding:10px 14px}.header-right{display:contents}.topbar .brand{grid-column:1;grid-row:1}.topbar #help{grid-column:2;grid-row:1}.header-right .academy-link{grid-row:2;white-space:nowrap;text-align:center}.header-right .academy-link:first-of-type{grid-column:1}.header-right .academy-link:nth-of-type(2){grid-column:2}.topbar .run-buttons{grid-row:3;grid-column:1/-1;justify-content:flex-end}.topbar .run-buttons .primary{flex:1}}</style>
+</head>
+<body>
+<header class="topbar"><a href="index.html" class="brand" style="text-decoration:none;color:inherit"><div class="brand-mark">&lt;/&gt;</div><div><strong>Code<span>Saathi</span></strong><small>Powered by Unus Institute</small></div></a><div class="header-right"><a class="button secondary academy-link" href="index.html#courses">Courses</a><a class="button secondary academy-link" href="index.html">Dashboard</a><div class="run-buttons"><button id="stop" class="button secondary" disabled>■ Stop</button><button id="run" class="button primary"><span class="play">▶</span> Run code</button></div><button id="help" class="icon-btn" title="Keyboard shortcuts and help" aria-label="Help">?</button></div></header>
+<main class="workspace">
+<aside class="sidebar">
+  <div class="side-intro"><h1>Let's code.</h1><p>Choose a language and start building.</p></div>
+  <div class="side-label">LANGUAGE</div>
+  <div class="languages"><button class="language selected" data-lang="python"><span class="lang-symbol py">Py</span><span><b>Python</b><small>Python 3</small></span><span class="lang-check">✓</span></button><button class="language" data-lang="cpp"><span class="lang-symbol cpp">C++</span><span><b>C++</b><small>GCC compiler</small></span><span class="lang-check">✓</span></button></div>
+  <div class="side-label examples-label">PRACTICE PROGRAMS</div><div id="examples" class="examples"></div>
+  <div class="side-bottom"><div class="tip"><div class="tip-icon">✦</div><b>Learning tip</b><p>Try changing a value in the example, then run it again to see what happens.</p></div><div class="autosave"><i></i> Drafts saved on this device</div></div>
+</aside>
+<section class="main-area">
+<div class="page-heading"><div><div class="eyebrow">YOUR WORKSPACE</div><h2>Code playground</h2><p>Write code, experiment, and see your ideas come to life.</p></div><button id="download" class="button secondary"><span aria-hidden="true">↓</span> Download</button></div>
+<div class="panels">
+<section class="panel editor-panel">
+<div class="panel-head"><div class="file-tab"><span id="file-icon" class="file-icon">Py</span><span id="file-name">main.py</span><span id="dirty" class="file-dot"></span></div><div class="editor-actions"><button id="font-down" class="plain-btn" title="Decrease font size" aria-label="Decrease font size">A−</button><button id="font-up" class="plain-btn" title="Increase font size" aria-label="Increase font size">A+</button><span class="divider"></span><button id="reset" class="plain-btn" title="Reset to starter code">↻ <span>Reset</span></button></div></div>
+<div class="editor-toolbar"><span id="editor-language">Python 3</span><span class="shortcut">Ctrl / ⌘ + Enter to run</span></div>
+<div class="editor"><div id="line-numbers" aria-hidden="true">1</div><div class="code-wrap"><pre id="highlight" aria-hidden="true"></pre><textarea id="code" aria-label="Code editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div>
+<div class="editor-footer"><div><span id="cursor">Ln 1, Col 1</span><span>Spaces: 4</span></div><span>UTF-8</span></div>
+</section>
+<section class="right-panels">
+<div class="panel input-panel"><div class="panel-head light"><div class="panel-title"><span class="symbol">⇥</span> Standard input <span class="optional">Optional</span></div><button id="clear-input" class="plain-btn">Clear</button></div><textarea id="stdin" aria-label="Standard input" placeholder="Enter input values here, one per line…"></textarea><div class="input-hint" id="input-hint">For programs using input().</div></div>
+<div class="panel console-panel"><div class="panel-head light"><div class="panel-title"><span class="terminal-symbol">&gt;_</span> Output</div><div class="output-actions"><button id="copy-output" class="plain-btn" title="Copy output">Copy</button><button id="clear-output" class="plain-btn" title="Clear output">Clear</button></div></div>
+<div id="console" class="console" tabindex="0" role="log" aria-label="Program output" aria-live="polite"><div id="empty-output" class="empty-output"><span>&gt;_</span><strong>Ready when you are</strong><p>Run your code to see its output here.</p></div><pre id="output" hidden></pre></div>
+<div class="console-footer"><span id="status"><i></i> Ready</span><span id="duration">—</span></div></div>
+</section>
+</div>
+<div class="runbar"><div class="run-info"><span id="runtime-label">Python runs in your browser</span><small id="runtime-description">First run downloads the Python runtime.</small></div></div>
+</section>
+</main>
+<footer><span>CodeSaathi <span class="footer-dot">·</span> Powered by Unus Institute Pvt. Ltd.</span><span>Built for curious minds.</span></footer>
+<dialog id="help-dialog"><div class="dialog-head"><h2>Quick start</h2><button id="close-help" class="icon-btn" aria-label="Close help">×</button></div><ol><li>Choose Python or C++.</li><li>Write your own code or load a practice program.</li><li>Enter any required input in the Standard input box.</li><li>Press <b>Run code</b> and check the output.</li></ol><p><kbd>Ctrl / ⌘</kbd> + <kbd>Enter</kbd> runs code. <kbd>Tab</kbd> indents code by four spaces.</p><p>Python uses Pyodide locally. C++ code and input are sent to Wandbox for compilation. Do not enter personal or confidential data. Code is not submitted as a public snippet.</p><button class="button primary" id="got-it">Got it</button></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="app.js" defer></script>
+</body></html>

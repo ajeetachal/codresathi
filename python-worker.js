@@ -1,0 +1,6 @@
+
+let py=null,currentId=0,stream="",errors="",count=0;
+function send(type,text="",extra={}){postMessage({type,text,id:currentId,...extra});}
+function flush(){if(stream){send("output",stream);stream="";}if(errors){send("error",errors);errors="";}}
+onmessage=async e=>{let {id,code,stdin}=e.data;currentId=id;stream="";errors="";count=0;let globals;try{if(!py){send("loading");importScripts("https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js");py=await loadPyodide({indexURL:"https://cdn.jsdelivr.net/pyodide/v0.27.7/full/"});}send("ready");let lines=stdin.length?stdin.replace(/\r\n/g,"\n").split("\n"):[];if(lines.at(-1)==="")lines.pop();let idx=0;py.setStdin({stdin:()=>idx<lines.length?lines[idx++]:null});let decoder=new TextDecoder(),errDecoder=new TextDecoder();py.setStdout({write:buf=>{let s=decoder.decode(buf,{stream:true});if(count<100000){count+=s.length;stream+=s;flush();}return buf.length;}});py.setStderr({write:buf=>{let s=errDecoder.decode(buf,{stream:true});if(count<100000){count+=s.length;errors+=s;flush();}return buf.length;}});globals=py.toPy({__name__:"__main__"});await py.runPythonAsync(code,{globals});flush();send("done","",{ok:true});}catch(err){flush();send("error",String(err)+"\n");send("done","",{ok:false});}finally{globals?.destroy();}};
+

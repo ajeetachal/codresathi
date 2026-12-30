@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CodeSaathi — Powered by Unus Institute</title>
+<meta name="description" content="Learn Python with guided lessons, quizzes, coding exercises and completion certificates.">
+<link rel="stylesheet" href="academy.css">
+<script defer src="curriculum.js"></script><script defer src="academy.js"></script>
+</head>
+<body>
+<header class="academy-header">
+  <a class="brand" href="#dashboard" aria-label="CodeSaathi — Powered by Unus Institute, dashboard"><span class="brand-icon">&lt;/&gt;</span><span><strong>Code<span>Saathi</span></strong><small>Powered by Unus Institute</small></span></a>
+  <nav aria-label="Main navigation"><a data-nav="dashboard" href="#dashboard"><span>▦</span> Dashboard</a><a data-nav="courses" href="#courses"><span>▤</span> Courses</a><a href="playground.html"><span>&gt;_</span> Playground</a><a data-nav="certificates" href="#certificates"><span>✧</span> Certificates</a></nav>
+  <button id="profile" class="profile-button" aria-label="Edit learner profile"><span id="avatar">S</span><span id="profile-name">Student</span></button>
+</header>
+<main id="view" class="view" tabindex="-1"></main>
+<footer class="academy-footer"><span>CodeSaathi <b>·</b> Powered by Unus Institute Pvt. Ltd.</span><span>Learn by doing.</span></footer>
+<dialog id="profile-dialog"><form id="profile-form"><div class="dialog-title"><h2>Student profile</h2><button type="button" class="icon-button" id="close-profile" aria-label="Close">×</button></div><p>Use your name as it should appear on your completion certificates.</p><label for="learner-name">Full name</label><input id="learner-name" maxlength="80" placeholder="Enter your name" required><p class="muted">Your name, drafts and learning progress are stored in this browser, not in an online student account.</p><button class="btn primary" type="submit">Save profile</button></form></dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
